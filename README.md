@@ -60,12 +60,6 @@ is equivalent to
 kubectl-validate ./path/to/file.yaml
 ```
 
-You can also validate a manifest from stdin using `-`:
-
-```sh
-kubectl-validate - < ./path/to/file.yaml
-```
-
 ![](example-gif.gif)
 
 ## Native Types

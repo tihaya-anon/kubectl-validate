@@ -183,15 +183,6 @@ func TestFindFiles(t *testing.T) {
 		want: []string{
 			"./testdata/a/a.pdf",
 		},
-	}, {
-		name: "stdin",
-		args: []string{
-			"-",
-		},
-		wantErr: false,
-		want: []string{
-			"-",
-		},
 	}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
