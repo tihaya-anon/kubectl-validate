@@ -125,3 +125,19 @@ func TestReturnsError(t *testing.T) {
 	rootCmd.SetArgs([]string{successPath})
 	require.NoError(t, rootCmd.Execute(), "expected no error")
 }
+
+func TestValidateFromStdin(t *testing.T) {
+	path := filepath.Join(manifestDir, "configmap.yaml")
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+
+	rootCmd := cmd.NewRootCommand()
+	rootCmd.SetIn(bytes.NewReader(data))
+	rootCmd.SetArgs([]string{"-"})
+
+	var buf bytes.Buffer
+	rootCmd.SetOut(&buf)
+
+	require.NoError(t, rootCmd.Execute())
+	assert.Contains(t, buf.String(), "-\033[0m...\033[32mOK")
+}
